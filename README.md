@@ -1,3 +1,30 @@
+# Deprecated: use the official redis-entraid package
+
+> [!IMPORTANT]
+> This fork, published as `vivi-redis-entraid`, is deprecated. Use the official
+> [`redis-entraid` package](https://pypi.org/project/redis-entraid/) from
+> [redis/redis-py-entraid](https://github.com/redis/redis-py-entraid) for new development
+> and migrations.
+
+This fork was created to adjust the Azure Identity dependency requirements.
+The upstream package now supports newer Azure Identity releases, so that dependency
+adjustment no longer requires a separate fork.
+
+## Migration
+
+- Replace `vivi-redis-entraid` with `redis-entraid` in your dependency declarations
+  and regenerate your lockfile.
+- If the fork is a transitive dependency, upgrade the library that brings it in.
+  Older library releases may still depend on this fork.
+- Both distributions provide the `redis_entraid` import namespace. Use a clean
+  environment containing only the selected distribution.
+- Review upstream's Python, dependency and authentication API requirements, then
+  test your connection and token-renewal behavior before deployment.
+
+## Historical documentation
+
+The documentation below is retained for reference when maintaining existing installations.
+
 The `redis-entraid` Python package helps simplifying the authentication with [Azure Managed Redis](https://azure.microsoft.com/en-us/products/managed-redis) and Azure Cache for Redis using Microsoft Entra ID (formerly Azure Active Directory). It enables seamless integration with Azure's Redis services by fetching authentication tokens and managing the token renewal in the background. This package builds on top of `redis-py` and provides a structured way to authenticate by using a:
 
 * System-assigned managed identity
